@@ -72,7 +72,7 @@ On a single API Management gateway, the API Management Products feature is lever
 | `aisp-fapi` | Read-only APIs for TPPs | FAPI 2.0 (mTLS + Certificate-Bound Token) | High (TPP integration) |
 | `pisp-fapi` | Read-write APIs for TPPs (transfers, etc.) | FAPI 2.0 (mTLS + PAR + sender constraint) | Highest (financial transactions) |
 
-> **Design Decision**: In the AWS reference architecture, a two-layer configuration is adopted that physically separates Amazon Cognito (non-FAPI compliant) from an external FAPI-compliant authorization server. In Azure, Microsoft Entra ID / External ID natively provides OAuth 2.0 / OIDC, and the API Management policy engine can perform mTLS and Certificate-Bound Token validation at the gateway level, making a **unified architecture that applies security levels per product on a single gateway** the optimal choice.
+> **Design Decision**: Microsoft Entra ID / External ID natively provides OAuth 2.0 / OIDC, and the API Management policy engine can perform mTLS and Certificate-Bound Token validation at the gateway level, making a **unified architecture that applies security levels per product on a single gateway** the optimal choice.
 
 ### Authorization Server Options
 
