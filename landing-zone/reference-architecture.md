@@ -49,6 +49,12 @@ Individual Landing Zone design guidance is provided according to the characteris
 |---------|------------|
 | Mainframe Integration/Migration | [Architecture: Mainframe Integration/Migration](mainframe-integration.md) |
 
+### Hybrid Configuration
+
+| System | Document |
+|---------|------------|
+| Hybrid Configuration (Azure Local/Arc) | [Architecture: Hybrid Configuration](hybrid.md) |
+
 ### Innovation/Development Infrastructure
 
 | System | Document |
@@ -162,6 +168,8 @@ The following CIDR blocks are allocated to each Landing Zone.
 | Cyber Resilience (Forensic) | 10.34.0.0/16 | Forensics |
 | Mainframe Integration (Production) | 10.35.0.0/16 | MF Integration |
 | Mainframe Integration (DR) | 10.36.0.0/16 | DR Environment |
+| Hybrid Configuration (Azure Side) | 10.37.0.0/16 | Azure Local Integration |
+| Hybrid Configuration (DR) | 10.38.0.0/16 | DR Environment |
 
 ### Spoke VNet Subnet Configuration Example (Core Banking)
 

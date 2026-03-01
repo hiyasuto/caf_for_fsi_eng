@@ -52,6 +52,13 @@ This framework documentation maps each domain of the FISC Security Standards (go
 |------------|------|
 | [FISC Standards → Azure Services Mapping](mapping/fisc-to-azure-services.md) | Mapping table of all 324 FISC standards items to Azure services |
 | [FISC Practical Standards Mapping by System](mapping/fisc-workload-mapping.md) | Cross-reference mapping of FISC Practical Standards requirements and Azure implementations per Landing Zone |
+| [Azure Policy × FISC Mapping](mapping/azure-policy-fisc-mapping.md) | Mapping of Azure Policy built-in policies to FISC standards and guardrail design |
+
+### Differences from Standard Azure CAF/WAF
+
+| Document | Overview |
+|------------|------|
+| [Differences from Standard Azure CAF/WAF](docs/diff-from-azure-caf.md) | Explanation of elements added or modified for FISC compliance beyond standard Azure CAF/WAF |
 
 ---
 
@@ -100,12 +107,33 @@ A collection of reference architectures detailing specific architecture designs,
 |---------|------------|
 | Mainframe Integration and Migration | [Architecture: Mainframe Integration and Migration](landing-zone/mainframe-integration.md) |
 
+### Hybrid Configuration
+
+| System | Document |
+|---------|------------|
+| Hybrid Configuration (Azure Local/Arc) | [Architecture: Hybrid Configuration](landing-zone/hybrid.md) |
+
 ### Innovation and Development Platform
 
 | System | Document |
 |---------|------------|
 | Generative AI / Agent Platform | [Architecture: Generative AI / Agent Platform](landing-zone/ai-platform.md) |
 | Engineering Platform | [Architecture: Engineering Platform](landing-zone/engineering-platform.md) |
+
+---
+
+## 🛡️ Governance Baseline (IaC)
+
+Bicep templates for deploying an FISC-compliant Azure governance baseline. Automatically configures Management Group hierarchy, Azure Policy (FISC guardrails), Microsoft Defender for Cloud, and centralized logging infrastructure.
+
+| Component | Description |
+|--------------|------|
+| [Governance Baseline Deployment Guide](governance/README.md) | Prerequisites, deployment steps, and verification procedures |
+| [Management Group Hierarchy](governance/modules/management-groups.bicep) | Management group structure by FISC Tier |
+| [Azure Policy Assignments](governance/modules/policy-assignments.bicep) | MCSB + FISC compliance policy assignments |
+| [Defender for Cloud](governance/modules/defender.bicep) | Full plan enablement and security contacts |
+| [Centralized Logging](governance/modules/log-analytics.bicep) | 730-day retention, Sentinel, Private Link |
+| [Audit Storage](governance/modules/audit-storage.bicep) | WORM policy and immutable storage |
 
 ---
 
